@@ -1,9 +1,9 @@
 {
   "name": "worldseed",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Offline-ready multilingual learning prototype",
-  "scripts": {
-    "serve": "python3 -m http.server 8000"
-  }
+  "type": "module",
+  "description": "An offline-ready, multilingual STEM learning universe for young learners.",
+  "scripts": {"start":"node server.js","check":"node --check server.js && node --check site.js && node --check app.js"},
+  "engines": {"node":">=20"}
 }
