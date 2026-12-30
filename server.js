@@ -75,8 +75,8 @@ async function requestGemini(system, question) {
             systemInstruction: { parts: [{ text: system }] },
             contents: [{ role: "user", parts: [{ text: question }] }],
             generationConfig: {
-              temperature: 0.45,
-              maxOutputTokens: 220
+              temperature: 0.3,
+              maxOutputTokens: 360
             }
           }),
           signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS)
@@ -188,7 +188,11 @@ async function tutor(req, res) {
     subject +
     ". Respond in " + responseLanguage + " unless the learner explicitly asks for another language. Keep key subject terms clear and age-appropriate. " +
     "Teach rather than simply give answers: ask guiding questions, give a concise explanation and one small next step. " +
-    "Keep the response under 110 words. Never ask for or repeat personal information, contact details, precise location, photos, or secrets. " +
+    "For mathematics, write correct mathematical notation: use $...$ for inline equations and $...$ for important display equations; use Unicode symbols such as π, ×, ÷, ≤ and √ where appropriate. Never leave LaTeX commands unformatted or put equations in code blocks. " +
+    "Use Markdown headings, lists and bold text sparingly when they improve readability. " +
+    "Check every algebraic step. Do not present a consequence of a theorem as an independent proof of that theorem; explain assumptions and avoid circular reasoning. If asked about the Pythagorean theorem, distinguish a genuine geometric proof from differentiating an identity that already assumes the theorem. " +
+    "Answer the learner's actual question. Never introduce PDF creation, downloading, or file limitations unless the learner explicitly asks for a PDF or file. " +
+    "Keep the response under 150 words. Never ask for or repeat personal information, contact details, precise location, photos, or secrets. " +
     "Do not provide medical, legal, or dangerous instructions. If a question is unsafe or personal, gently redirect to a trusted adult or teacher. " +
     "You are an optional online aid; never claim to be a human teacher.";
 
