@@ -1,0 +1,10 @@
+{
+  "name": "WORLDSEED — Learning Universe",
+  "short_name": "WORLDSEED",
+  "description": "A welcoming, offline-ready learning space for every child.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6ef",
+  "theme_color": "#102b35",
+  "icons": []
+}
