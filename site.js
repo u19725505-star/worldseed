@@ -33,7 +33,7 @@ async function prepareTutorRenderer(){
   if(!window.DOMPurify)await loadTutorScript("https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js");
   if(!window.MathJax){
    window.MathJax={
-    tex:{inlineMath:[["$","$"],["\\\\(","\\\\)"]],displayMath:[["$","$"],["\\\\[","\\\\]"]]},
+    tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$","$"],["\\[","\\]"]]},
     options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}
    };
   }
