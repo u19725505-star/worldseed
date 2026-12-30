@@ -83,3 +83,17 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 .dedication-discussion p{font-size:12px;line-height:1.7;color:#536c69;margin:6px 0 0}
 .dedication-content-note{padding-left:12px;border-left:3px solid #d7aa59;font-size:11px!important}
 .dedication-watch-link{display:inline-flex;margin-top:7px;color:#236c63;font-weight:800;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+
+/* Seven-video dedication collection and closing message */
+.dedication-videos{display:block;padding:66px clamp(18px,6vw,92px);background:#f2f6ef}
+.dedication-video-intro{max-width:900px;margin:0 auto 30px;text-align:center}
+.dedication-video-intro h2{max-width:800px;margin-left:auto;margin-right:auto}
+.dedication-video-intro>p:not(.eyebrow){max-width:800px;margin:12px auto;color:#62777b;font-size:14px;line-height:1.85}
+.dedication-video-grid{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.dedication-video-grid .dedication-video-card{height:100%}
+.dedication-video-copy h3{font-size:21px}
+.dedication-hope{max-width:1080px;margin:64px auto;padding:0 25px}
+.dedication-hope h2{font:800 clamp(30px,4.2vw,46px)/1.12 Manrope,sans-serif;letter-spacing:-.05em;margin:0 0 20px;color:#173b43}
+.dedication-hope>p:not(.eyebrow){font-size:15px;line-height:1.95;color:#5e7478;max-width:930px}
+.dedication-hope .dedication-signoff{padding:22px 25px;border-left:4px solid #d5aa5b;background:#f3f6eb;border-radius:0 15px 15px 0;color:#285c54;font-weight:700}
+@media(max-width:760px){.dedication-video-grid{grid-template-columns:1fr}.dedication-videos{padding:46px 17px}.dedication-hope{margin:46px auto;padding:0 22px}}
