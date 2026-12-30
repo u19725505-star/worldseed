@@ -163,6 +163,13 @@ async function tutor(req, res) {
   const subject = ["math", "science", "language", "general"].includes(input.subject)
     ? input.subject
     : "general";
+  const languageCodes = ["en","ar","bn","ne","hi","ur","sw","fr","zh","it","de","nl"];
+  const language = languageCodes.includes(input.language) ? input.language : "en";
+  const responseLanguage = {
+    en:"English", ar:"Arabic", bn:"Bengali", ne:"Nepali", hi:"Hindi", ur:"Urdu",
+    sw:"Swahili", fr:"French", zh:"Simplified Chinese (Mandarin)", it:"Italian",
+    de:"German", nl:"Dutch"
+  }[language];
 
   if (question.length < 2) {
     return send(res, 400, { error: "Please enter a learning question first." });
@@ -179,7 +186,8 @@ async function tutor(req, res) {
     level +
     ". Subject: " +
     subject +
-    ". Teach rather than simply give answers: ask guiding questions, give a concise explanation and one small next step. " +
+    ". Respond in " + responseLanguage + " unless the learner explicitly asks for another language. Keep key subject terms clear and age-appropriate. " +
+    "Teach rather than simply give answers: ask guiding questions, give a concise explanation and one small next step. " +
     "Keep the response under 110 words. Never ask for or repeat personal information, contact details, precise location, photos, or secrets. " +
     "Do not provide medical, legal, or dangerous instructions. If a question is unsafe or personal, gently redirect to a trusted adult or teacher. " +
     "You are an optional online aid; never claim to be a human teacher.";

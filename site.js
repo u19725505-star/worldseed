@@ -1,22 +1,50 @@
+import { initLearning } from "./learning.js";
 const $=s=>document.querySelector(s);
 const voiceBox=$("#voiceBox"),voiceStatus=$("#voiceStatus"),voiceAnswer=$("#voiceAnswer"),question=$("#voiceQuestion");
 const pathway=localStorage.getItem("ws-pathway")||"explorers";
 const subject=document.body.dataset.subject||"general";
 const labels={seedlings:"Seedlings",explorers:"Explorers",pathfinders:"Pathfinders"};
+const speechLocales={en:"en-US",ar:"ar-SA",bn:"bn-BD",ne:"ne-NP",hi:"hi-IN",ur:"ur-PK",sw:"sw-KE",fr:"fr-FR",zh:"zh-CN",it:"it-IT",de:"de-DE",nl:"nl-NL"};
 const showStatus=message=>{if(voiceStatus)voiceStatus.textContent=message;};
-function speak(text){if(!("speechSynthesis"in window)){showStatus("Speech playback is unavailable in this browser. Read the answer below.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.94;const lang=localStorage.getItem("ws-language")||"en";u.lang=({ar:"ar",bn:"bn",ne:"ne",hi:"hi",ur:"ur",sw:"sw",fr:"fr"})[lang]||"en";speechSynthesis.speak(u);}
-async function askTutor(text){if(!text.trim())return;showStatus("Thinking through your question…");if(voiceAnswer)voiceAnswer.textContent="";try{const r=await fetch("/api/tutor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:text,pathway,subject})});const d=await r.json();if(!r.ok)throw new Error(d.error||"The learning companion is unavailable.");voiceAnswer.textContent=d.answer;showStatus("WORLDSEED learning companion · "+labels[pathway]);speak(d.answer);}catch(e){showStatus(e.message+" You can still use the built-in lesson and device voice controls.");}}
-$("#askVoice")?.addEventListener("click",()=>askTutor(question.value));
-$("#speakQuestion")?.addEventListener("click",()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){showStatus("Voice input is not supported here. Type your question instead.");return;}const r=new R();const lang=localStorage.getItem("ws-language")||"en";r.lang=({ar:"ar",bn:"bn",ne:"ne",hi:"hi",ur:"ur",sw:"sw",fr:"fr"})[lang]||"en-US";r.interimResults=false;r.maxAlternatives=1;showStatus("Listening… speak your learning question.");r.onresult=e=>{question.value=e.results[0][0].transcript;askTutor(question.value);};r.onerror=()=>showStatus("Voice input stopped. You can type your question instead.");r.start();});
+let recognition=null;
+function speak(text){
+ if(!("speechSynthesis"in window)){showStatus("Read-aloud is unavailable in this browser. The answer is shown as text.");return;}
+ speechSynthesis.cancel();
+ const lang=localStorage.getItem("ws-language")||"en",locale=speechLocales[lang]||"en-US";
+ const utterance=new SpeechSynthesisUtterance(text);utterance.lang=locale;utterance.rate=.92;
+ const voices=speechSynthesis.getVoices();const match=voices.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang));
+ if(match)utterance.voice=match;
+ else showStatus("No installed "+locale+" voice was found. Your answer remains available to read.");
+ speechSynthesis.speak(utterance);
+}
+async function askTutor(text){
+ if(!text.trim())return;
+ showStatus("Thinking through your question…");if(voiceAnswer)voiceAnswer.textContent="";
+ try{const r=await fetch("/api/tutor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:text,pathway,subject,language:localStorage.getItem("ws-language")||"en"})});const d=await r.json();if(!r.ok)throw new Error(d.error||"The learning companion is unavailable.");if(voiceAnswer)voiceAnswer.textContent=d.answer;showStatus("WORLDSEED learning companion · "+labels[pathway]);speak(d.answer);}
+ catch(e){showStatus((e.message||"The online companion is unavailable.")+" You can still use the lesson and type another question.");}
+}
+$("#askVoice")?.addEventListener("click",()=>askTutor(question?.value||""));
+$("#speakQuestion")?.addEventListener("click",()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!window.isSecureContext){showStatus("Voice input requires a secure HTTPS connection. Type your question instead.");return;}
+ if(!R){showStatus("This browser does not provide speech recognition. Use the text box; your typed question works normally.");return;}
+ if(recognition){try{recognition.abort()}catch{} recognition=null;}
+ recognition=new R();const lang=localStorage.getItem("ws-language")||"en";recognition.lang=speechLocales[lang]||"en-US";recognition.interimResults=false;recognition.maxAlternatives=1;
+ showStatus("Listening… allow microphone access and speak clearly.");
+ recognition.onresult=e=>{const transcript=e.results?.[0]?.[0]?.transcript||"";if(question)question.value=transcript;if(transcript)askTutor(transcript);else showStatus("No speech was detected. Please type your question.");};
+ recognition.onerror=e=>{const messages={ "not-allowed":"Microphone permission was denied. Allow microphone access in browser settings or type your question.","service-not-allowed":"The browser speech service is blocked. Type your question instead.","audio-capture":"No working microphone was found. Check your device microphone or type your question.","network":"The speech-recognition service needs a network connection. Type your question instead.","no-speech":"No speech was detected. Try again in a quieter place or type your question.","language-not-supported":"Speech recognition does not support "+recognition.lang+" in this browser. Type your question instead.","aborted":"Voice input was cancelled."};showStatus(messages[e.error]||("Voice recognition error: "+e.error+". You can type your question instead."));};
+ recognition.onend=()=>{if(voiceStatus&&voiceStatus.textContent.startsWith("Listening"))showStatus("Voice input ended. If your question was not captured, type it below.");recognition=null;};
+ try{recognition.start()}catch(e){showStatus("Could not start the microphone ("+e.message+"). Type your question instead.");recognition=null;}
+});
 $("#readPage")?.addEventListener("click",()=>{const t=$("main")?.innerText||document.title;speak(t.slice(0,3500));showStatus("Reading this page aloud with your device voice.");});
-$("#stopVoice")?.addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();showStatus("Voice playback stopped.");});
+$("#stopVoice")?.addEventListener("click",()=>{if(recognition){try{recognition.abort()}catch{}recognition=null;}if("speechSynthesis"in window)speechSynthesis.cancel();showStatus("Voice activity stopped.");});
 $("#pathwaySelect")?.addEventListener("change",e=>{localStorage.setItem("ws-pathway",e.target.value);showStatus("Learning pathway saved on this device.");});
 if($("#pathwaySelect"))$("#pathwaySelect").value=pathway;
-$("#languageSelect")?.addEventListener("change",e=>{localStorage.setItem("ws-language",e.target.value);showStatus("Language preference saved on this device.");});
-if($("#languageSelect"))$("#languageSelect").value=localStorage.getItem("ws-language")||"en";
 if(voiceBox)$("#voiceToggle")?.addEventListener("click",()=>{voiceBox.hidden=!voiceBox.hidden;$("#voiceToggle").setAttribute("aria-expanded",String(!voiceBox.hidden));if(!voiceBox.hidden)question?.focus();});
 const connection=$("#connection");function network(){if(connection){connection.textContent=navigator.onLine?"● Online":"● Offline · lessons available";connection.className="connection "+(navigator.onLine?"online":"offline");}}addEventListener("online",network);addEventListener("offline",network);network();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 const install=$("#installBtn");let installEvent;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;if(install)install.hidden=false;});install?.addEventListener("click",async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;install.hidden=true;}});
-document.querySelectorAll("[data-tour-next]").forEach(b=>b.addEventListener("click",()=>{const steps=[...document.querySelectorAll(".tour-step")];const current=steps.findIndex(s=>!s.hidden);if(current>=0){steps[current].hidden=true;const next=steps[current+1];if(next){next.hidden=false;next.scrollIntoView({behavior:"smooth",block:"center"});}else{$("#tourDone")?.removeAttribute("hidden");}}}));
+document.querySelectorAll("[data-tour-next]").forEach(b=>b.addEventListener("click",()=>{const steps=[...document.querySelectorAll(".tour-step")];const current=steps.findIndex(s=>!s.hidden);if(current>=0){steps[current].hidden=true;const next=steps[current+1];if(next){next.hidden=false;next.scrollIntoView({behavior:"smooth",block:"center"});}else $("#tourDone")?.removeAttribute("hidden");}}));
 document.querySelectorAll("[data-demo-reset]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tour-step").forEach((s,i)=>s.hidden=i!==0);$("#tourDone")?.setAttribute("hidden","");}));
+
+initLearning();
