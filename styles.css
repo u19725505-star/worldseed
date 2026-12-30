@@ -56,3 +56,5 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 @media(max-width:760px){.header-language{flex:1 1 100%;justify-content:flex-end}.header-language select{max-width:190px}}
 
 @media(max-width:760px){.header-actions{flex-wrap:wrap;justify-content:flex-end}}
+/* AI tutor mathematical typography */
+.voice-answer mjx-container[display="true"]{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.4rem 0;text-align:center}.voice-answer mjx-container{font-size:1.04em}.voice-answer p{line-height:1.75}.voice-answer ul,.voice-answer ol{padding-left:1.4rem}
