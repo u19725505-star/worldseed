@@ -1,66 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b35">
-  <meta name="description" content="WORLDSEED — a welcoming, offline-ready learning space where every child can grow.">
-  <title>WORLDSEED — Every child carries a universe of possibility</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to learning</a>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="WORLDSEED home"><span class="brand-mark">✳</span><span>WORLDSEED</span></a>
-    <div class="top-actions"><span id="connection" class="connection"><i></i> Checking connection</span><button id="installBtn" class="quiet-button" hidden>Install app</button></div>
-  </header>
-  <main id="main">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">A universe of learning, wherever you are</p>
-        <h1>Every child carries a <em>universe</em> of possibility.</h1>
-        <p class="hero-intro">Learn in a language that feels like home. Explore new ideas. Keep growing—even when the internet goes away.</p>
-        <div class="hero-actions"><a class="button primary" href="#start">Start exploring <span aria-hidden="true">↗</span></a><span class="promise">Free to explore · Designed for ages 6–18</span></div>
-      </div>
-      <div class="universe-art" aria-label="An illustration of a growing constellation">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"></div>
-        <span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><span class="star s4">·</span><span class="star s5">✧</span>
-        <div class="art-label">YOUR LEARNING UNIVERSE</div>
-      </div>
-    </section>
-
-    <section id="start" class="workspace">
-      <div class="section-heading"><div><p class="eyebrow">Your learning space</p><h2>Where shall we begin?</h2></div><span class="offline-note">Lessons stay available offline</span></div>
-      <div class="setup-grid">
-        <label class="field">Choose a learning path
-          <select id="ageBand"><option value="seedlings">Seedlings · ages 6–9</option><option value="explorers" selected>Explorers · ages 10–13</option><option value="pathfinders">Pathfinders · ages 14–18</option></select>
-        </label>
-        <label class="field">Your learning language
-          <select id="language"><option value="en">English</option><option value="ar">العربية · Arabic</option><option value="bn">বাংলা · Bengali</option><option value="ne">नेपाली · Nepali</option><option value="hi">हिन्दी · Hindi</option><option value="ur">اردو · Urdu</option><option value="sw">Kiswahili · Swahili</option><option value="fr">Français · French</option></select>
-        </label>
-      </div>
-      <div class="learning-grid">
-        <article class="learning-card math-card"><div class="card-icon">∑</div><p class="card-kicker">THINK · PRACTISE · GROW</p><h3>Math garden</h3><p>Build confidence one problem at a time, with hints and step-by-step explanations.</p><button class="text-button" data-open="math">Explore math <span>→</span></button></article>
-        <article class="learning-card language-card"><div class="card-icon">あ</div><p class="card-kicker">WORDS OPEN WORLDS</p><h3>Language bridge</h3><p>Connect a familiar word to English, with examples you can use in everyday life.</p><button class="text-button" data-open="language">Explore words <span>→</span></button></article>
-        <article class="learning-card world-card"><div class="card-icon">◎</div><p class="card-kicker">CURIOSITY HAS NO BORDERS</p><h3>Explore our world</h3><p>Discover places, geography, and the many ways people live, create, and learn.</p><button class="text-button" data-open="world">Explore the world <span>→</span></button></article>
-        <article class="learning-card universe-card"><div class="card-icon">✧</div><p class="card-kicker">MASTERY MAKES IT SHINE</p><h3>Learning universe</h3><p>Your constellation grows as you practise and demonstrate what you understand.</p><button class="text-button" data-open="universe">See my universe <span>→</span></button></article>
-      </div>
-    </section>
-
-    <section id="lesson" class="lesson-panel" aria-live="polite" hidden>
-      <div class="lesson-top"><div><p class="eyebrow" id="lessonKicker">A small step, a big discovery</p><h2 id="lessonTitle">Let's learn</h2></div><button id="closeLesson" class="quiet-button">Close ×</button></div>
-      <div id="lessonBody"></div>
-    </section>
-
-    <section class="seed-section">
-      <div><p class="eyebrow">Knowledge grows when it is shared</p><h2>Plant a Knowledge Seed.</h2><p>Create a tiny learning card—a word, an explanation, or a question. Save it on this device and share it as a simple text file.</p></div>
-      <form id="seedForm" class="seed-form"><label class="field">What did you discover?<input id="seedTitle" maxlength="70" required placeholder="e.g. Fractions are parts of a whole"></label><label class="field">Your explanation<textarea id="seedText" maxlength="500" required rows="3" placeholder="Explain it in your own words…"></textarea></label><button class="button primary" type="submit">Save my seed</button><p id="seedStatus" class="form-status" role="status"></p><div id="seedList" class="seed-list"></div></form>
-    </section>
-
-    <section class="privacy-strip"><span>✦</span><p><strong>Your learning belongs to you.</strong> This prototype saves progress and Knowledge Seeds on this device. It does not ask for a real name, precise location, photo, or public profile.</p></section>
-  </main>
-  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✳</span><span>WORLDSEED</span></a><p>Every child carries a universe of possibility.</p><span class="footer-small">A learning prototype · Built for access, curiosity, and growth</span></footer>
-  <script type="module" src="./app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b35"><meta name="description" content="WORLDSEED — a multilingual STEM learning universe that keeps growing offline."><title>WORLDSEED — Every child carries a universe of possibility</title><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"></head>
+<body data-subject="general"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="./index.html"><span class="brand-mark">✳</span> WORLDSEED</a><nav class="main-nav" aria-label="Main navigation"><a class="active" href="./index.html">Home</a><a href="./math.html">Math</a><a href="./science.html">Science</a><a href="./language.html">Language</a><a href="./world.html">Explore</a><a href="./learning-universe.html">My Universe</a></nav><div class="header-actions"><span id="connection" class="connection">Checking…</span><a class="demo-button" href="./demo.html">▶ Demo walkthrough</a></div></header>
+<main id="main"><section class="home-hero"><div class="hero-copy"><p class="eyebrow">A STEM learning universe for ages 6–18</p><h1>Big questions.<br><em>Boundless</em> futures.</h1><p class="hero-intro">A world of math, science, language and discovery—designed to meet learners where they are, in the language that feels like home.</p><div class="hero-actions"><a class="button primary" href="#subjects">Explore learning ↗</a><a class="button outline" href="./demo.html">Take the guided demo</a></div><div class="hero-proof"><span>✦ Offline-ready lessons</span><span>✦ Ages 6–18</span><span>✦ Progress stays on your device</span></div></div>
+<div class="hero-scene" aria-label="Animated three-dimensional learning planet and orbiting learning symbols"><div class="scene-glow"></div><div class="planet-3d"><div class="planet-face"><span>✳</span></div></div><div class="orbit-3d orbit-a"><b>∑</b></div><div class="orbit-3d orbit-b"><b>⚛</b></div><div class="orbit-3d orbit-c"><b>文</b></div><div class="float-label label-math">MATH</div><div class="float-label label-science">SCIENCE</div><div class="float-label label-language">LANGUAGE</div><div class="scene-stars">✦　 ·　 ✧　　✦</div></div></section>
+<section class="pathway-bar"><div><span class="eyebrow">YOUR STARTING POINT</span><h2>Choose your learning pathway</h2></div><label>Age group<select id="pathwaySelect"><option value="seedlings">Seedlings · 6–9</option><option value="explorers" selected>Explorers · 10–13</option><option value="pathfinders">Pathfinders · 14–18</option></select></label><label>Learning language<select id="languageSelect"><option value="en">English</option><option value="ar">العربية · Arabic</option><option value="bn">বাংলা · Bengali</option><option value="ne">नेपाली · Nepali</option><option value="hi">हिन्दी · Hindi</option><option value="ur">اردو · Urdu</option><option value="sw">Kiswahili · Swahili</option><option value="fr">Français · French</option></select></label></section>
+<section id="subjects" class="subject-section"><div class="section-head"><div><p class="eyebrow">THE LEARNING WORLDS</p><h2>One universe. Many ways to discover.</h2></div><p>Each subject has its own dedicated learning space.</p></div><div class="subject-grid">
+<a class="subject-card card-math" href="./math.html"><div class="subject-art math-art"><div class="cube3d"><i></i><i></i><i></i><i></i><i></i><i></i></div><span>π</span></div><small>01 · MATHEMATICS</small><h3>Math Studio</h3><p>Patterns, numbers, geometry and problem-solving—one insight at a time.</p><b>Enter Math Studio ↗</b></a>
+<a class="subject-card card-science" href="./science.html"><div class="subject-art science-art"><div class="atom3d"><i></i><i></i><i></i><b>●</b></div></div><small>02 · SCIENCE & STEM</small><h3>Science Lab</h3><p>Explore energy, living systems, matter, space and the scientific method.</p><b>Enter Science Lab ↗</b></a>
+<a class="subject-card card-language" href="./language.html"><div class="subject-art language-art"><div class="speech3d">Aa<br><small>你好</small></div></div><small>03 · LANGUAGES</small><h3>Language Bridge</h3><p>Build vocabulary and confidence between your language and English.</p><b>Enter Language Bridge ↗</b></a>
+<a class="subject-card card-world" href="./world.html"><div class="subject-art world-art"><div class="globe3d"><i></i></div></div><small>04 · WORLD DISCOVERY</small><h3>Explore Our World</h3><p>Geography, people, cultures, nature and ideas from across our planet.</p><b>Explore the world ↗</b></a>
+</div></section>
+<section class="universe-banner"><div><p class="eyebrow">LEARNING THAT BECOMES VISIBLE</p><h2>Your knowledge becomes<br>a universe of its own.</h2><p>Skills light up as you demonstrate understanding. No leaderboards. No screen-time points. Just your own journey.</p><a class="button light" href="./learning-universe.html">Visit my Learning Universe ↗</a></div><div class="constellation-3d"><span>✦</span><span>✧</span><span>✷</span><span>✦</span><span>✧</span><i></i></div></section>
+<section class="voice-promo"><div class="voice-orb">♫</div><div><p class="eyebrow">ASK · LISTEN · UNDERSTAND</p><h2>A learning companion that can speak with you.</h2><p>Ask a question by voice or text. The optional online AI companion gives a short, age-aware explanation; your device reads the answer aloud. Built-in lessons remain available without AI.</p></div><button id="voiceToggle" class="button primary" aria-expanded="false" aria-controls="voiceBox">Open voice companion</button></section>
+<section id="voiceBox" class="voice-box" hidden><div><p class="eyebrow">OPTIONAL ONLINE AI · DEVICE VOICE</p><h3>What would you like to understand?</h3><textarea id="voiceQuestion" rows="3" maxlength="1200" placeholder="Ask a math, science or learning question…"></textarea><div class="voice-controls"><button id="speakQuestion" class="button outline">🎙 Speak question</button><button id="askVoice" class="button primary">Ask companion</button><button id="readPage" class="text-button">Read this page aloud</button><button id="stopVoice" class="text-button">Stop voice</button></div><p id="voiceStatus" role="status" class="form-status">Voice input depends on browser support. AI requires a server-side Gemini API key.</p><div id="voiceAnswer" class="voice-answer" aria-live="polite"></div></div></section>
+<section class="access-strip"><span>⌁</span><div><strong>Learning goes further than the signal.</strong><p>Visit once while online to cache the app. Included lessons and local progress can then work offline. The AI companion needs an internet connection.</p></div><a href="./demo.html">See the guided walkthrough →</a></section></main>
+<footer class="site-footer"><a class="brand" href="./index.html">✳ WORLDSEED</a><span>Every child carries a universe of possibility.</span><span>Prototype · Learning content is illustrative</span></footer><script type="module" src="./site.js"></script></body></html>
