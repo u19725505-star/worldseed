@@ -17,11 +17,53 @@ function speak(text){
  else showStatus("No installed "+locale+" voice was found. Your answer remains available to read.");
  speechSynthesis.speak(utterance);
 }
+let tutorRendererPromise;
+function loadTutorScript(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  script.src=src;script.async=true;
+  script.onload=resolve;script.onerror=()=>reject(new Error("A learning display library could not be loaded."));
+  document.head.append(script);
+ });
+}
+async function prepareTutorRenderer(){
+ if(window.marked&&window.DOMPurify&&window.MathJax?.typesetPromise)return;
+ if(!tutorRendererPromise)tutorRendererPromise=(async()=>{
+  if(!window.marked)await loadTutorScript("https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js");
+  if(!window.DOMPurify)await loadTutorScript("https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js");
+  if(!window.MathJax){
+   window.MathJax={
+    tex:{inlineMath:[["$","$"],["\\\\(","\\\\)"]],displayMath:[["$","$"],["\\\\[","\\\\]"]]},
+    options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}
+   };
+  }
+  if(!window.MathJax.typesetPromise)await loadTutorScript("https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js");
+ })();
+ return tutorRendererPromise;
+}
+async function renderTutorAnswer(answer){
+ if(!voiceAnswer)return;
+ try{
+  await prepareTutorRenderer();
+  const html=window.marked.parse(String(answer),{breaks:true,gfm:true});
+  voiceAnswer.innerHTML=window.DOMPurify.sanitize(html);
+  await window.MathJax.typesetPromise([voiceAnswer]);
+  return true;
+ }catch(error){
+  voiceAnswer.textContent=String(answer);
+  return false;
+ }
+}
 async function askTutor(text){
  if(!text.trim())return;
  showStatus("Thinking through your question…");if(voiceAnswer)voiceAnswer.textContent="";
- try{const r=await fetch("/api/tutor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:text,pathway,subject,language:localStorage.getItem("ws-language")||"en"})});const d=await r.json();if(!r.ok)throw new Error(d.error||"The learning companion is unavailable.");if(voiceAnswer)voiceAnswer.textContent=d.answer;showStatus("WORLDSEED learning companion · "+labels[pathway]);speak(d.answer);}
- catch(e){showStatus((e.message||"The online companion is unavailable.")+" You can still use the lesson and type another question.");}
+ try{
+  const r=await fetch("/api/tutor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:text,pathway,subject,language:localStorage.getItem("ws-language")||"en"})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"The learning companion is unavailable.");
+  const typeset=await renderTutorAnswer(d.answer);
+  showStatus("WORLDSEED learning companion · "+labels[pathway]+(typeset?"":" · basic text view; mathematical typesetting could not load"));
+  speak(voiceAnswer?.innerText||d.answer);
+ }catch(e){showStatus((e.message||"The online companion is unavailable.")+" You can still use the lesson and type another question.");}
 }
 $("#askVoice")?.addEventListener("click",()=>askTutor(question?.value||""));
 $("#speakQuestion")?.addEventListener("click",()=>{
