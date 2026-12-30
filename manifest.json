@@ -1,0 +1,11 @@
+{
+  "name": "WORLDSEED — Learning Without Limits",
+  "short_name": "WORLDSEED",
+  "description": "Every child carries a universe of possibility.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6ef",
+  "theme_color": "#102d27",
+  "icons": []
+}
