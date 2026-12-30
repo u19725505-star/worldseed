@@ -1,4 +1,4 @@
-const CACHE = "worldseed-shell-v11";
+const CACHE = "worldseed-shell-v12";
 const SHELL = [
   "./", "./index.html", "./math.html", "./science.html", "./language.html",
   "./world.html", "./learning-universe.html", "./dedication.html", "./demo.html",
