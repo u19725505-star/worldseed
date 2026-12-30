@@ -42,7 +42,7 @@ npm run check
 ```
 
 ## Offline and voice limitations
-The first visit needs a network connection so the service worker can cache the application shell. Built-in activities and local progress are designed to remain available offline. The Gemini companion requires internet access. Speech recognition and speech synthesis depend on browser support, permissions, network availability and installed device voices; typed questions and written lesson content remain the fallback.
+The first visit needs a network connection so the service worker can cache the application shell. Built-in activities and local progress are designed to remain available offline. The Gemini companion requires internet access. Speech recognition and speech synthesis depend on browser support, permissions, network availability and installed device voices. On iPad browsers without built-in speech recognition, learners can use the microphone on the on-screen keyboard (Dictation), if enabled, or type their question.
 
 ## Privacy and safeguarding
 The prototype does not require a learner account. Progress and preferences are stored locally in the browser. Do not enter personal information into the AI companion. Before any use with children in a formal setting, the product requires educator review, age-appropriate safety evaluation, privacy and safeguarding review, accessibility testing and validated curriculum content.
