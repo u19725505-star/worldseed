@@ -1,0 +1,25 @@
+{
+  "lessons": {
+    "math": {
+      "seedlings": {"title":"Make ten, make sense","intro":"Numbers can be friendly building blocks. Let's use a small addition problem.","question":"What is 6 + 3?","options":["8","9","10"],"correct":1,"explanation":"Start at 6 and count three steps: 7, 8, 9. So 6 + 3 = 9."},
+      "explorers": {"title":"Fractions are parts of a whole","intro":"A fraction describes equal parts of one whole. Imagine sharing a flatbread fairly.","question":"A whole is divided into 4 equal parts. You take 1 part. Which fraction is that?","options":["1/2","1/3","1/4"],"correct":2,"explanation":"The bottom number tells how many equal parts make the whole. The top number tells how many parts we have. One of four parts is 1/4."},
+      "pathfinders": {"title":"Solve a simple equation","intro":"An equation says two expressions have the same value. Keep both sides balanced.","question":"If 3x + 2 = 14, what is x?","options":["3","4","5"],"correct":1,"explanation":"Subtract 2 from both sides: 3x = 12. Divide both sides by 3: x = 4."}
+    }
+  },
+  "words": {
+    "en":{"lang":"en","word":"Curiosity","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"Her curiosity led her to ask how the stars shine.","choices":["Curiosity","Silence","Sleep"],"correct":0},
+    "ar":{"lang":"ar","word":"فضول","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"فضولها جعلها تسأل كيف تضيء النجوم.","choices":["فضول","صمت","نوم"],"correct":0},
+    "bn":{"lang":"bn","word":"কৌতূহল","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"তার কৌতূহল তাকে প্রশ্ন করতে উৎসাহিত করল।","choices":["কৌতূহল","নীরবতা","ঘুম"],"correct":0},
+    "ne":{"lang":"ne","word":"जिज्ञासा","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"जिज्ञासाले उनलाई नयाँ कुरा सिक्न प्रेरित गर्‍यो।","choices":["जिज्ञासा","मौन","निद्रा"],"correct":0},
+    "hi":{"lang":"hi","word":"जिज्ञासा","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"उसकी जिज्ञासा ने उसे नए प्रश्न पूछने के लिए प्रेरित किया।","choices":["जिज्ञासा","मौन","नींद"],"correct":0},
+    "ur":{"lang":"ur","word":"تجسس","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"اس کے تجسس نے اسے سوال پوچھنے کی ترغیب دی۔","choices":["تجسس","خاموشی","نیند"],"correct":0},
+    "sw":{"lang":"sw","word":"Udadisi","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"Udadisi wake ulimfanya aulize maswali mapya.","choices":["Udadisi","Kimya","Usingizi"],"correct":0},
+    "fr":{"lang":"fr","word":"Curiosité","english":"Curiosity","meaning":"A wish to learn, explore, and understand something.","example":"Sa curiosité l'a poussée à poser de nouvelles questions.","choices":["Curiosité","Silence","Sommeil"],"correct":0}
+  },
+  "world": [
+    {"symbol":"⌁","region":"SOUTH ASIA","name":"The Himalayas","fact":"A vast mountain region shared by several countries, home to many languages and communities."},
+    {"symbol":"◉","region":"AFRICA","name":"The Great Rift Valley","fact":"A remarkable landscape of lakes, highlands, wildlife, and deep geological history."},
+    {"symbol":"⌂","region":"MIDDLE EAST","name":"The old city","fact":"Historic cities preserve architecture, crafts, food traditions, and stories across generations."},
+    {"symbol":"✧","region":"SOUTH AMERICA","name":"The Amazon Basin","fact":"A vast river system and rainforest region with extraordinary biodiversity and many Indigenous cultures."}
+  ]
+}
