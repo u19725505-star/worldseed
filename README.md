@@ -51,3 +51,8 @@ The prototype does not require a learner account. Progress and preferences are s
 MIT. See [LICENSE](LICENSE).
 ## Dedication
 WORLDSEED includes a dedication to refugee children and young people whose learning has been interrupted by displacement or uncertainty. The page describes how the learning spaces can support continued exploration, confidence-building and personal progress, while being clear that this prototype does not replace schools, teachers or specialist support. A video section is reserved for suitable YouTube links supplied for inclusion.
+
+
+## Seven-video dedication collection
+
+The dedication page brings together seven user-selected videos from India, Syria, Palestine, Pakistan, Bangladesh, China and Africa. It pairs them with a message affirming every child's right to learn and explains how WORLDSEED's free browser-based activities can supplement learning. Videos are third-party YouTube content; adult preview is recommended. WORLDSEED is a prototype learning companion, not a replacement for schools, teachers, devices, connectivity or specialist support.
