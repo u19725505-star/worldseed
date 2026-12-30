@@ -44,3 +44,9 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 @media(max-width:700px){.studio-grid{grid-template-columns:1fr}.studio-heading{align-items:flex-start}.studio-symbol{width:58px;height:58px;flex-basis:58px;font-size:30px;border-radius:18px}.interactive-studio{padding:18px;border-radius:20px}.studio-card{padding:17px}.language-controls{align-items:stretch;flex-direction:column}.studio-field{max-width:none}.language-progress{padding:0}.atlas-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flash-actions .button{flex:1 1 100%}}
 
 .lesson-columns[hidden],.practice-panel[hidden]{display:none!important}
+
+.lesson-columns[hidden],.practice-panel[hidden]{display:none!important}
+.home-starter{margin:28px clamp(15px,5vw,70px) 42px}
+.home-starter .worked-steps a{color:#176d68;font-weight:800;text-decoration:none}
+.home-starter .worked-steps a:hover{text-decoration:underline}
+.home-starter input[type=range]{accent-color:#258878;width:100%;margin:14px 0}
