@@ -49,3 +49,5 @@ The prototype does not require a learner account. Progress and preferences are s
 
 ## License
 MIT. See [LICENSE](LICENSE).
+## Dedication
+WORLDSEED includes a dedication to refugee children and young people whose learning has been interrupted by displacement or uncertainty. The page describes how the learning spaces can support continued exploration, confidence-building and personal progress, while being clear that this prototype does not replace schools, teachers or specialist support. A video section is reserved for suitable YouTube links supplied for inclusion.
