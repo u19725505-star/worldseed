@@ -1,0 +1,22 @@
+const $=s=>document.querySelector(s);
+const voiceBox=$("#voiceBox"),voiceStatus=$("#voiceStatus"),voiceAnswer=$("#voiceAnswer"),question=$("#voiceQuestion");
+const pathway=localStorage.getItem("ws-pathway")||"explorers";
+const subject=document.body.dataset.subject||"general";
+const labels={seedlings:"Seedlings",explorers:"Explorers",pathfinders:"Pathfinders"};
+const showStatus=message=>{if(voiceStatus)voiceStatus.textContent=message;};
+function speak(text){if(!("speechSynthesis"in window)){showStatus("Speech playback is unavailable in this browser. Read the answer below.");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.94;const lang=localStorage.getItem("ws-language")||"en";u.lang=({ar:"ar",bn:"bn",ne:"ne",hi:"hi",ur:"ur",sw:"sw",fr:"fr"})[lang]||"en";speechSynthesis.speak(u);}
+async function askTutor(text){if(!text.trim())return;showStatus("Thinking through your question…");if(voiceAnswer)voiceAnswer.textContent="";try{const r=await fetch("/api/tutor",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({question:text,pathway,subject})});const d=await r.json();if(!r.ok)throw new Error(d.error||"The learning companion is unavailable.");voiceAnswer.textContent=d.answer;showStatus("WORLDSEED learning companion · "+labels[pathway]);speak(d.answer);}catch(e){showStatus(e.message+" You can still use the built-in lesson and device voice controls.");}}
+$("#askVoice")?.addEventListener("click",()=>askTutor(question.value));
+$("#speakQuestion")?.addEventListener("click",()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){showStatus("Voice input is not supported here. Type your question instead.");return;}const r=new R();const lang=localStorage.getItem("ws-language")||"en";r.lang=({ar:"ar",bn:"bn",ne:"ne",hi:"hi",ur:"ur",sw:"sw",fr:"fr"})[lang]||"en-US";r.interimResults=false;r.maxAlternatives=1;showStatus("Listening… speak your learning question.");r.onresult=e=>{question.value=e.results[0][0].transcript;askTutor(question.value);};r.onerror=()=>showStatus("Voice input stopped. You can type your question instead.");r.start();});
+$("#readPage")?.addEventListener("click",()=>{const t=$("main")?.innerText||document.title;speak(t.slice(0,3500));showStatus("Reading this page aloud with your device voice.");});
+$("#stopVoice")?.addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();showStatus("Voice playback stopped.");});
+$("#pathwaySelect")?.addEventListener("change",e=>{localStorage.setItem("ws-pathway",e.target.value);showStatus("Learning pathway saved on this device.");});
+if($("#pathwaySelect"))$("#pathwaySelect").value=pathway;
+$("#languageSelect")?.addEventListener("change",e=>{localStorage.setItem("ws-language",e.target.value);showStatus("Language preference saved on this device.");});
+if($("#languageSelect"))$("#languageSelect").value=localStorage.getItem("ws-language")||"en";
+if(voiceBox)$("#voiceToggle")?.addEventListener("click",()=>{voiceBox.hidden=!voiceBox.hidden;$("#voiceToggle").setAttribute("aria-expanded",String(!voiceBox.hidden));if(!voiceBox.hidden)question?.focus();});
+const connection=$("#connection");function network(){if(connection){connection.textContent=navigator.onLine?"● Online":"● Offline · lessons available";connection.className="connection "+(navigator.onLine?"online":"offline");}}addEventListener("online",network);addEventListener("offline",network);network();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const install=$("#installBtn");let installEvent;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;if(install)install.hidden=false;});install?.addEventListener("click",async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;install.hidden=true;}});
+document.querySelectorAll("[data-tour-next]").forEach(b=>b.addEventListener("click",()=>{const steps=[...document.querySelectorAll(".tour-step")];const current=steps.findIndex(s=>!s.hidden);if(current>=0){steps[current].hidden=true;const next=steps[current+1];if(next){next.hidden=false;next.scrollIntoView({behavior:"smooth",block:"center"});}else{$("#tourDone")?.removeAttribute("hidden");}}}));
+document.querySelectorAll("[data-demo-reset]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tour-step").forEach((s,i)=>s.hidden=i!==0);$("#tourDone")?.setAttribute("hidden","");}));
