@@ -36,16 +36,23 @@ function initLanguageBridge() {
  select.addEventListener("change",()=>apply(select.value));
  read.addEventListener("click",()=>{
   const code=select.value,item=languages[code]||languages.en;
-  if(!("speechSynthesis" in window)){note.textContent="Read-aloud is unavailable in this browser. The written translation is still available.";return;}
-  window.speechSynthesis.cancel();
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+   note.textContent="Read-aloud is not supported in this browser. The written translation is still available.";return;
+  }
+  const engine=window.speechSynthesis;
+  engine.cancel();
   const utterance=new SpeechSynthesisUtterance(word.textContent);
   utterance.lang=item.locale;utterance.rate=.82;
-  const voices=window.speechSynthesis.getVoices();
-  const prefix=code.toLowerCase()+"-";
-  const voice=voices.find(v=>v.lang.toLowerCase()===item.locale.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(prefix));
+  const voices=engine.getVoices();
+  const voice=voices.find(v=>v.lang.toLowerCase()===item.locale.toLowerCase())||
+   voices.find(v=>v.lang.toLowerCase().split("-")[0]===code);
   if(voice)utterance.voice=voice;
-  else note.textContent="No "+item.locale+" voice is installed on this device. The written translation is available; enable or install a matching voice to hear it.";
-  window.speechSynthesis.speak(utterance);
+  note.textContent=voice?"Starting "+item.locale+" pronunciation…":"No exact "+item.locale+" voice is listed. Trying your device's language fallback…";
+  utterance.onstart=()=>{note.textContent="Playing "+item.locale+" pronunciation"+(voice?" with "+voice.name:" using the browser's selected voice")+".";
+   };
+  utterance.onend=()=>{note.textContent="Pronunciation finished. Select another language or listen again.";};
+  utterance.onerror=(event)=>{note.textContent="Voice playback failed ("+(event.error||"unknown error")+"). Check your device's Speech/Spoken Content voices and try again. The written translation remains available.";};
+  try{engine.speak(utterance);}catch(error){note.textContent="Voice playback could not start: "+(error.message||"browser error")+". The written translation remains available.";}
  });
  // Keep Spanish visibly discoverable even before opening the selector.
  const intro=$(".practice-panel > p:not(.eyebrow)");
