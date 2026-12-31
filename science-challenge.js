@@ -3,8 +3,9 @@
  * Question content is authored for WORLDSEED; it is not copied from source websites.
  */
 const QUESTIONS = [];
+const TOPIC_ALIASES = {"Life science":"Biology","Animals":"Biology","Biology":"Biology","Ecology":"Ecology & environment","Environment":"Ecology & environment","Ecology & environment":"Ecology & environment","Weather":"Weather & climate","Weather & climate":"Weather & climate","Physical science":"Physics","Physics":"Physics","Chemistry":"Chemistry & matter","Matter":"Chemistry & matter","Earth science":"Earth science","Space":"Space","Scientific thinking":"Scientific thinking","Engineering":"Engineering"};
 function add(topic, age, level, question, choices, answer, why) {
-  QUESTIONS.push({topic, age, level, question, choices, answer, why});
+  QUESTIONS.push({topic:TOPIC_ALIASES[topic]||topic, age, level, question, choices, answer, why});
 }
 const A = "6–8", B = "9–10", C = "11–12";
 
@@ -170,7 +171,26 @@ add("Physics",C,"difficult","A 6 Ω resistor is connected across a 12 V supply. 
 add("Space",C,"difficult","A star's spectrum shows its light shifted toward longer wavelengths. If the shift is caused by its motion, what does this indicate?",["It is moving away from the observer","It is moving toward the observer","It has stopped emitting light","It has become a planet"],0,"A redshift can indicate that a light source is moving away from the observer.");
 add("Earth science",C,"difficult","Why can subduction zones produce both deep earthquakes and volcanic arcs?",["One plate sinks beneath another, causing rock changes and melting that can feed volcanoes","Two plates always move apart there","Ocean water turns directly into lava","The magnetic field melts the crust"],0,"At subduction zones, a sinking plate drives earthquakes and helps generate magma that can rise to form volcanic arcs.");
 
-const TOPICS = ["Surprise me — all science","Life science","Animals","Biology","Ecology","Earth science","Environment","Weather","Space","Physical science","Physics","Chemistry","Matter","Scientific thinking","Engineering"];
+
+add("Ecology & environment",A,"easy","Which place is a habitat for a frog?",["A pond with plants and insects","A dry bookcase","A metal spoon","A toy box"],0,"A habitat provides the food, water, shelter and space an organism needs.");
+add("Ecology & environment",A,"medium","A garden has fewer flowers after many bees disappear. What is one likely effect?",["Some plants may receive less pollination","All plants will grow faster","The soil becomes sunlight","Every insect becomes a bee"],0,"Many flowering plants depend on pollinators such as bees to move pollen between flowers.");
+add("Ecology & environment",A,"difficult","A pond becomes polluted and small water insects decline. Why might fish also be affected?",["They may lose part of their food supply","Pollution makes fish become plants","Fish no longer need oxygen","The pond becomes a planet"],0,"Organisms in a food web depend on one another, so a change in one population can affect others.");
+add("Weather & climate",B,"medium","Why does warm air often rise above cooler air?",["Warm air is usually less dense","Warm air has no mass","Gravity stops acting on warm air","Cool air turns into rock"],0,"When air warms it expands and becomes less dense, so it tends to rise while cooler, denser air sinks.");
+add("Weather & climate",B,"difficult","A cold front moves into a warm, humid region. Which weather change is commonly possible?",["Brief heavy rain or thunderstorms","A permanent end to wind","An immediate solar eclipse","A change in Earth's orbit"],0,"A cold front can force warm moist air upward quickly, sometimes producing showers or thunderstorms.");
+add("Weather & climate",C,"easy","Which instrument measures wind speed?",["Anemometer","Barometer","Thermometer","Rain gauge"],0,"An anemometer measures wind speed.");
+add("Weather & climate",C,"medium","Why can a large ocean influence the climate of nearby land?",["The ocean stores and releases heat slowly","Ocean water blocks Earth's gravity","Salt creates all regional winds","The ocean stops sunlight"],0,"Water has a high heat capacity, so oceans moderate nearby temperatures and influence moisture and weather.");
+add("Scientific thinking",A,"easy","Which action is an observation rather than a guess?",["The leaf feels rough","The plant is probably unhappy","Tomorrow will be rainy for sure","The seed wants to grow"],0,"An observation records information gathered with the senses or tools.");
+add("Scientific thinking",B,"easy","What should you do first when you want to investigate a science question?",["Ask a clear question","Choose the result you want","Change every variable at once","Ignore what you observe"],0,"A clear, testable question helps guide a fair investigation.");
+add("Scientific thinking",C,"easy","Which tool is best for measuring the mass of a small rock?",["A balance","A thermometer","A stopwatch","A compass"],0,"A balance measures mass.");
+add("Scientific thinking",C,"medium","A graph shows plant height measured every week. Which feature helps you see the trend over time?",["The ordered measurements along the time axis","The colour of the paper","The student's favourite plant","The title font"],0,"Putting measurements in time order makes patterns and changes easier to identify.");
+add("Engineering",A,"easy","What is an engineer most likely to do when designing a safer playground bridge?",["Plan, build and test a model","Guess without testing","Use materials without checking them","Avoid learning about the problem"],0,"Engineering uses planning, building and testing to solve practical problems.");
+add("Engineering",A,"medium","You need to build a tower from paper that stands by itself. Which design is a good first test?",["Fold the paper into a wide, stable base","Balance it on one tiny corner","Make the base narrower than the top","Use only a loose flat sheet"],0,"A wider base can improve stability and help the tower resist tipping.");
+add("Engineering",B,"easy","A prototype is:",["An early model used to test a design","The final product in every case","A list of unrelated facts","A type of weather instrument"],0,"A prototype is a model or early version that helps designers test and improve an idea.");
+add("Engineering",C,"easy","What does a design constraint describe?",["A limit such as cost, size, time or available materials","The colour chosen for a logo only","A result that must always be hidden","A type of chemical bond"],0,"Constraints are limits that a design must work within.");
+add("Engineering",C,"medium","Two bridge designs hold the same load. Design A uses less material. Which statement is best?",["A meets the load requirement with greater material efficiency","A is automatically unsafe","B must always be better","Material use cannot be compared"],0,"If both meet the same requirement, using less material can make a design more efficient.");
+add("Engineering",C,"difficult","A water-treatment prototype removes visible sediment but not dissolved salt. What is the best next step?",["Add or test a process designed to remove dissolved ions","Assume the water is now fresh","Use a larger label","Stop measuring water quality"],0,"Different contaminants require different treatment methods; dissolved salts need processes such as reverse osmosis or distillation.");
+
+const TOPICS = ["Surprise me — all science","Biology","Chemistry & matter","Physics","Earth science","Space","Weather & climate","Ecology & environment","Scientific thinking","Engineering"];
 const $ = (selector, root=document) => root.querySelector(selector);
 const shuffle = values => {
   const result = [...values];
