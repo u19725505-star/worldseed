@@ -40,7 +40,7 @@ add(B,P,"difficult","A fair six-sided die is rolled once. What is the probabilit
 // AGES 11–12
 add(C,N,"easy","What is −3 + 8?",["−11","−5","5","11"],2,"Starting at −3 and moving 8 units to the right on the number line gives 5.");
 add(C,N,"medium","A $60 jacket is discounted by 15%. What is the discount amount?",["$6","$9","$15","$51"],1,"Find 15% of $60: 0.15 × 60 = $9.");
-add(C,N,"difficult","Evaluate 3² + 4 × 2.",["26","28","34","49"],0,"Use order of operations: powers first (9), then multiplication (8), then addition: 9 + 8 = 17. Correction: the value is 17.");
+add(C,N,"difficult","Evaluate 3² + 4 × 2.",["15","17","26","34"],1,"Use order of operations: powers first (9), then multiplication (8), then addition: 9 + 8 = 17.");
 add(C,F,"easy","Which fraction is equivalent to 2/3?",["3/5","4/6","4/9","6/8"],1,"Multiply the numerator and denominator by 2: 2/3 = 4/6.");
 add(C,F,"medium","A value increases from 50 to 60. What is the percentage increase?",["10%","15%","20%","25%"],2,"The increase is 10. Divide by the original value: 10 ÷ 50 = 0.20 = 20%.");
 add(C,F,"difficult","Calculate 1.2 ÷ 0.3.",["0.4","4","40","0.04"],1,"Multiply both numbers by 10 to make the divisor a whole number: 12 ÷ 3 = 4.");
