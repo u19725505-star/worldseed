@@ -41,7 +41,7 @@ const VOCAB = {
 };
 const LEVELS={easy:"Easy",medium:"Medium",difficult:"Difficult"};
 function init(){
- const select=$("#languageSelect"),level=$("#languageLevel"),word=$("#nativeWord"),meaning=$("#wordMeaning"),example=$("#wordExample"),read=$("#readWord"),note=$(".practice-panel .muted-note"),count=$("#vocabularyCount"),english=$("#englishWord"),prev=$("#previousWord"),next=$("#nextWord");
+ const select=$("#languageSelect"),level=$("#languageLevel"),word=$("#nativeWord"),meaning=$("#wordMeaning"),example=$("#wordExample"),read=$("#readWord"),note=$("#languageStatus"),count=$("#vocabularyCount"),english=$("#englishWord"),prev=$("#previousWord"),next=$("#nextWord");
  if(!select||!level||!word||!meaning||!read||!note||!count||!english||!prev||!next)return;
  const labels=[...document.querySelectorAll(".word-bridge small")];
  let index=0;
