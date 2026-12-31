@@ -1,6 +1,6 @@
-const CACHE = "worldseed-shell-v30";
+const CACHE = "worldseed-shell-v31";
 const SHELL = [
-  "./", "./index.html", "./math.html", "./science.html", "./language.html",
+  "./", "./index.html", "./math.html", "./science.html",
   "./world.html", "./learning-universe.html", "./college-exam.html", "./dedication.html", "./demo.html",
   "./styles.css?v=25", "./challenge-bank.js?v=2", "./science-challenge.js?v=3", "./site.js?v=2", "./language-bridge.js?v=4", "./learning.js", "./demo.js?v=19", "./manifest.webmanifest"
 ];
@@ -29,6 +29,11 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+
+  // Language Bridge must always be fetched directly from the server. Do not
+  // let an installed service worker serve an older language page to returning
+  // Safari/iPad users, even when an older shell cache is still present.
+  if (url.pathname === "/language.html") return;
 
   event.respondWith((async () => {
     // Always ask the server for HTML first. This prevents an old cached page
