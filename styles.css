@@ -187,3 +187,30 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 .challenge-sources a:hover{text-decoration:underline}
 @media(max-width:800px){.challenge-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.challenge-filters button{width:100%}}
 @media(max-width:560px){.challenge-lab{padding:0 14px;margin:36px auto}.challenge-heading{gap:12px}.challenge-mark{flex-basis:46px;width:46px;height:46px;font-size:25px;border-radius:14px}.challenge-filters{grid-template-columns:1fr;padding:14px}.challenge-options{grid-template-columns:1fr}.challenge-card{padding:21px 16px}.challenge-meta{font-size:9px}}
+
+
+/* Dedicated college and graduate exam preparation */
+.exam-prep-promo{max-width:1240px;margin:44px auto;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:22px;border:1px solid #dfe9df;border-radius:22px;background:linear-gradient(120deg,#f1f6ef,#fffefa)}
+.exam-prep-symbol{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:#173d49;color:#f1ca7b;font:800 30px Manrope}
+.exam-prep-promo h2{margin:5px 0 8px;color:#173d49;font:800 clamp(22px,3vw,32px)/1.15 Manrope;letter-spacing:-.04em}
+.exam-prep-promo p:not(.eyebrow){max-width:700px;margin:0;color:#62777b;font-size:13px;line-height:1.75}
+.exam-prep-hero{background:radial-gradient(ellipse at 82% 30%,#315f68,#173d49 58%,#102b35);color:#fff}
+.exam-prep-hero .eyebrow{color:#b9dfd0}
+.exam-prep-hero h1{color:#fff}
+.exam-prep-hero h1 em{color:#f2ca7a}
+.exam-prep-hero>div:first-child>p:not(.eyebrow){max-width:690px;color:#d3e3de;line-height:1.85}
+.exam-prep-hero .button.outline{color:#fff;border-color:#ffffff70}
+.exam-prep-art{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;align-content:center;min-height:250px}
+.exam-prep-art .exam-orbit{width:145px;height:145px;display:grid;place-items:center;border:1px solid #f2ca7a90;border-radius:50%;color:#f2ca7a;font:800 58px Georgia;box-shadow:0 0 0 20px #ffffff08,0 0 0 42px #ffffff05}
+.exam-prep-art>span{padding:8px 12px;border:1px solid #ffffff35;border-radius:99px;color:#e1eee8;font-size:10px;font-weight:800;letter-spacing:.12em}
+.exam-prep-intro{max-width:1180px;margin:48px auto 0;padding:0 24px;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.exam-prep-intro h2,.exam-prep-support h2{margin:7px 0;color:#173d49;font:800 clamp(27px,3.5vw,40px)/1.12 Manrope;letter-spacing:-.045em}
+.exam-prep-intro>p{color:#62777b;font-size:14px;line-height:1.85}
+.exam-prep-support{max-width:1180px;margin:52px auto 68px;padding:34px 24px;border-top:1px solid #e1e9df}
+.exam-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.exam-support-grid article{padding:21px;border:1px solid #e0e9df;border-radius:15px;background:#fffefa}
+.exam-support-grid article>span{color:#278878;font-size:10px;font-weight:800;letter-spacing:.12em}
+.exam-support-grid h3{margin:10px 0 6px;color:#173d49;font:800 16px Manrope}
+.exam-support-grid p{margin:0;color:#62777b;font-size:12px;line-height:1.75}
+@media(max-width:850px){.exam-prep-promo{margin:28px 18px;grid-template-columns:52px 1fr}.exam-prep-symbol{width:50px;height:50px}.exam-prep-promo>.button{grid-column:2;justify-self:start}.exam-prep-intro{grid-template-columns:1fr;gap:8px}.exam-support-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.exam-prep-promo{grid-template-columns:1fr;margin:24px 14px}.exam-prep-promo>.button{grid-column:1}.exam-prep-intro{padding:0 16px;margin-top:35px}.exam-prep-support{padding:28px 16px;margin:36px auto}.exam-prep-art{min-height:180px}}
