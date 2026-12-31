@@ -1,4 +1,4 @@
-const CACHE = "worldseed-shell-v33";
+const CACHE = "worldseed-shell-v34";
 const SHELL = [
   "./", "./index.html", "./math.html", "./science.html",
   "./world.html", "./learning-universe.html", "./college-exam.html", "./dedication.html", "./demo.html",
@@ -55,6 +55,28 @@ self.addEventListener("fetch", event => {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });
+      }
+    }
+
+    // JavaScript controls language selectors and handlers. Fetch it from the
+    // server first; only use an exact-URL cached copy as an offline fallback.
+    // Do not ignore query strings for executable code.
+    if (/\.m?js$/i.test(url.pathname)) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const copy = response.clone();
+          const cache = await caches.open(CACHE);
+          await cache.put(request, copy);
+        }
+        return response;
+      } catch {
+        const cachedScript = await caches.match(request);
+        if (cachedScript) return cachedScript;
+        return new Response("This script is unavailable offline. Reconnect and reload WORLDSEED.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
       }
     }
 
