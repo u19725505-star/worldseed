@@ -1,10 +1,10 @@
-import { initLearning } from "./learning.js?v=2";
+import { initLearning } from "./learning.js?v=3";
 const $=s=>document.querySelector(s);
 const voiceBox=$("#voiceBox"),voiceStatus=$("#voiceStatus"),voiceAnswer=$("#voiceAnswer"),question=$("#voiceQuestion");
 const pathway=localStorage.getItem("ws-pathway")||"explorers";
 const subject=document.body.dataset.subject||"general";
 const labels={seedlings:"Seedlings",explorers:"Explorers",pathfinders:"Pathfinders"};
-const speechLocales={en:"en-US",ar:"ar-SA",bn:"bn-BD",ne:"ne-NP",hi:"hi-IN",ur:"ur-PK",sw:"sw-KE",fr:"fr-FR",es:"es-ES",zh:"zh-CN",it:"it-IT",de:"de-DE",nl:"nl-NL"};
+const speechLocales={en:"en-US",es:"es-ES",ar:"ar-SA",hi:"hi-IN",sw:"sw-KE",fr:"fr-FR",zh:"zh-CN",it:"it-IT",de:"de-DE",nl:"nl-NL"};
 const showStatus=message=>{if(voiceStatus)voiceStatus.textContent=message;};
 let recognition=null;
 function speak(text){
