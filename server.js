@@ -256,7 +256,8 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {
       "content-type": MIME[path.extname(file)] || "application/octet-stream",
       "x-content-type-options": "nosniff",
-      "referrer-policy": "strict-origin-when-cross-origin"
+      "referrer-policy": "strict-origin-when-cross-origin",
+      ...(path.extname(file) === ".html" ? { "cache-control": "no-store, max-age=0" } : {})
     });
     res.end(data);
   } catch {
