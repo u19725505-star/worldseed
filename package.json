@@ -6,7 +6,7 @@
   "description": "An offline-ready, multilingual STEM learning universe for young learners.",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check site.js && node --check demo.js && node --check challenge-bank.js && node --check science-challenge.js && node --check learning.js && node --check app.js",
+    "check": "node --check server.js && node --check site.js && node --check demo.js && node --check challenge-bank.js && node --check science-challenge.js && node --check learning.js && node --check language-bridge.js && node --check app.js",
     "prestart": "npm run check"
   },
   "engines": {
