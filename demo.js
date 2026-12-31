@@ -72,9 +72,11 @@
   }
 
   function speakCurrentChapter() {
-    if (!voiceToggle.checked) {
-      setStatus("Chapter " + (current + 1) + " of " + chapters.length + ". Voice is off; continue with the on-screen notes.");
-      if (autoplay) advanceAfterChapter();
+    if (!voiceToggle || !voiceToggle.checked) {
+      autoplay = false;
+      pause.disabled = true;
+      stop.disabled = true;
+      setStatus("Voice narration is off. Read the speaker notes or use the chapter buttons to continue.");
       return;
     }
     if (!hasSpeech()) {
