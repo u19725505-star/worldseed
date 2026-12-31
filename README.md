@@ -1,58 +1,91 @@
 # WORLDSEED
+
 ### Every child carries a universe of possibility.
 
-WORLDSEED is an early-stage, offline-ready learning prototype for learners ages 6–18. It offers separate subject spaces for mathematics, science, language learning and global discovery, plus a guided tour and optional online AI companion.
+[![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-43853d?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Hosted on Render](https://img.shields.io/badge/Hosted%20on-Render-46e3b7?logo=render&logoColor=111827)](https://render.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Prototype notice:** This is not a validated or production-ready education service. Lessons are starter activities, language packs are introductory examples, and translations require fluent-speaker and educator review before classroom or high-stakes use.
+**WORLDSEED** is an early-stage, browser-based learning prototype for learners ages 6–18. It brings introductory mathematics, science, language learning and world discovery activities into one responsive experience, with local practice milestones and an optional online AI learning companion.
 
-## Live website
-[Open WORLDSEED](https://worldseed-nmzh.onrender.com)
+> **Prototype and safeguarding notice:** WORLDSEED is not a validated or production-ready education service. Activities are starter experiences, vocabulary is introductory, and translations require fluent-speaker and educator review. It is not a substitute for schools, teachers, specialist support or a safe learning environment. Adult review is recommended before children use third-party video or AI features.
 
-The GitHub repository is the source code. **Render is the hosting and deployment platform.** GitHub Pages and GitHub Actions are not used for hosting or deployment.
+## Explore the live project
+
+- **[Open WORLDSEED](https://worldseed-nmzh.onrender.com)** — live application.
+- **[Open the guided demo](https://worldseed-nmzh.onrender.com/demo.html)** — five-chapter walkthrough with optional narration, manual chapter navigation and links to the real learning spaces.
+- **[Visit the dedication](https://worldseed-nmzh.onrender.com/dedication.html)** — a message supporting the right of refugee and displaced children to learn, with ten embedded, user-selected YouTube videos.
+- **[Browse the source code](https://github.com/u19725505-star/worldseed)** — repository and project history.
+
+GitHub stores the source code. **Render hosts and deploys the live website** from the `main` branch. GitHub Pages and GitHub Actions are not used for hosting or deployment.
 
 ## Learning spaces
-- **Math Studio:** worked fraction example, adjustable fraction model, hints and progressive practice questions.
-- **Science Lab:** guided light-and-shadow investigation, interactive distance control, predictions and evidence questions.
-- **Language Bridge:** starter vocabulary flashcards and examples for English, Arabic, Bengali, Nepali, Hindi, Urdu, Swahili, French, Mandarin Chinese, Italian, German and Dutch. Device speech availability varies.
-- **World Discovery:** country field notes and geography knowledge checks.
-- **My Learning Universe:** local practice milestones stored in the current browser.
-- **Guided demo:** a short walkthrough of the separate subject pages.
+
+| Space | What learners can explore |
+| --- | --- |
+| **Math Studio** | Worked fraction examples, a visual fraction model, adjustable values, hints and progressive practice questions. |
+| **Science Lab** | A guided light-and-shadow investigation, interactive distance control, predictions and evidence questions. |
+| **Language Bridge** | Starter vocabulary, flashcards and examples in 12 languages: English, Arabic, Bengali, Nepali, Hindi, Urdu, Swahili, French, Mandarin Chinese, Italian, German and Dutch. |
+| **World Discovery** | Country field notes and geography knowledge checks. |
+| **My Learning Universe** | Local practice milestones saved in the current browser. |
+| **Guided demo** | A five-chapter product walkthrough. Narration can be enabled or disabled; chapters remain navigable manually. |
+
+## Guided demo and voice
+
+The guided demo can be used as a self-paced tour or as a narrated presentation. Use the chapter controls to move between sections even when narration is disabled. Voice narration uses the browser's speech synthesis support and installed device voices.
+
+The optional AI companion is an online feature. Speech recognition is not available in every browser, including some iPad browser configurations. If microphone input is unavailable or stops, use the device keyboard's Dictation feature where enabled, or type the question. Read-aloud availability and pronunciation vary by browser, operating system and installed voices.
 
 ## Technology
-- Semantic HTML, responsive CSS and JavaScript ES modules.
+
+- Semantic HTML, responsive CSS and browser-native JavaScript ES modules.
 - Node.js HTTP server with a server-side Gemini tutor endpoint.
-- Browser local storage for prototype preferences and progress.
+- Browser local storage for prototype preferences and learning progress.
 - Service worker app-shell caching for repeat and offline visits.
-- Render Free web service; GitHub stores source code only.
+- Render Free Node.js web service; GitHub is the source repository.
 
 ## Run locally
-Requires Node.js 20 or newer.
+
+**Requirements:** Node.js 20 or newer.
 
 ```bash
 npm install
 npm start
 ```
 
-Open `http://localhost:10000`. The optional Gemini companion requires a server-side `GEMINI_API_KEY`; never place the key in browser code or commit it to Git.
+Open [http://localhost:10000](http://localhost:10000).
 
-Run syntax checks with:
+The optional Gemini companion requires a server-side `GEMINI_API_KEY`. Configure it as an environment variable in your local environment or hosting provider. Never put the key in browser code, commit it to Git, or share it publicly.
+
+Run the repository's JavaScript syntax checks with:
 
 ```bash
 npm run check
 ```
 
-## Offline and voice limitations
-The first visit needs a network connection so the service worker can cache the application shell. Built-in activities and local progress are designed to remain available offline. The Gemini companion requires internet access. Speech recognition and speech synthesis depend on browser support, permissions, network availability and installed device voices. On iPad browsers without built-in speech recognition, learners can use the microphone on the on-screen keyboard (Dictation), if enabled, or type their question.
+The `prestart` script runs these checks before the server starts.
 
-## Privacy and safeguarding
-The prototype does not require a learner account. Progress and preferences are stored locally in the browser. Do not enter personal information into the AI companion. Before any use with children in a formal setting, the product requires educator review, age-appropriate safety evaluation, privacy and safeguarding review, accessibility testing and validated curriculum content.
+## Offline behavior
+
+The first visit requires an internet connection so the browser can download the application shell and service worker assets. After that, the cached learning pages and core assets are intended to remain available offline. The AI companion requires an internet connection, and third-party YouTube videos require connectivity. Local progress is stored in the browser on the device being used; it is not a cloud-synced learner account.
+
+If an updated release does not appear immediately on a returning device, reload the page after reconnecting so the service worker can check for the current site files.
+
+## Privacy, accessibility and safeguarding
+
+- A learner account is not required for the prototype.
+- Learning progress and preferences are stored locally in the browser.
+- Do not enter personal, confidential or identifying information into the AI companion.
+- Speech features depend on browser support, device permissions and installed voices. Text interaction remains available.
+- Before use in a school or other formal setting, WORLDSEED needs educator review, age-appropriate safety evaluation, privacy and safeguarding review, accessibility testing, and validation of curriculum and translations.
+- The dedication page embeds third-party YouTube content. Video availability, captions, recommendations and platform behavior are controlled by YouTube and the video publishers; adult preview is recommended.
+
+## Dedication
+
+WORLDSEED is dedicated to refugee and displaced children and young people, and to every child whose learning has been interrupted by conflict, displacement or uncertainty. Its dedication page brings together ten user-selected videos representing India, Syria, Palestine, Pakistan, Bangladesh, China, communities across Africa, Italy, Germany and the Netherlands.
+
+The message is one of dignity, opportunity and the right to keep learning. WORLDSEED is offered as a small supplementary learning companion; it does not replace schools, teachers, devices, connectivity or specialist support.
 
 ## License
-MIT. See [LICENSE](LICENSE).
-## Dedication
-WORLDSEED includes a dedication to refugee children and young people whose learning has been interrupted by displacement or uncertainty. The page describes how the learning spaces can support continued exploration, confidence-building and personal progress, while being clear that this prototype does not replace schools, teachers or specialist support. The dedication page includes a ten-video YouTube collection supplied for inclusion.
 
-
-## Ten-video dedication collection
-
-The dedication page brings together ten user-selected videos from India, Syria, Palestine, Pakistan, Bangladesh, China, communities across Africa, Italy, Germany and the Netherlands. It pairs them with a message affirming every child's right to learn and explains how WORLDSEED's free browser-based activities can supplement learning. Videos are third-party YouTube content; adult preview is recommended. WORLDSEED is a prototype learning companion, not a replacement for schools, teachers, devices, connectivity or specialist support.
+Released under the [MIT License](LICENSE).
