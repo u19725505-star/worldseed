@@ -64,5 +64,5 @@ function syncLanguageSelects(){
   LANGUAGES.forEach(([value,name])=>{const option=document.createElement("option");option.value=value;option.textContent=name;select.append(option);});
   label.append(select);$(".header-actions").prepend(label);
  }
- document.querySelectorAll("#languageSelect,#studioLanguage").forEach(sel=>{const saved=localStorage.getItem("ws-language")||"en";const current=sel.value;const existing=new Set([...sel.options].map(o=>o.value));LANGUAGES.forEach(([v,n])=>{if(!existing.has(v)){const o=document.createElement("option");o.value=v;o.textContent=n;sel.append(o);}});sel.value=existing.has(saved)?saved:(current||"en");sel.addEventListener("change",()=>save("ws-language",sel.value));});}
+ document.querySelectorAll("#languageSelect,#studioLanguage").forEach(sel=>{const saved=localStorage.getItem("ws-language")||"en";const current=sel.value;const existing=new Set([...sel.options].map(o=>o.value));LANGUAGES.forEach(([v,n])=>{if(!existing.has(v)){const o=document.createElement("option");o.value=v;o.textContent=n;sel.append(o);}});sel.value=[...sel.options].some(o=>o.value===saved)?saved:(current||"en");sel.addEventListener("change",()=>save("ws-language",sel.value));});}
 export { initLearning };
