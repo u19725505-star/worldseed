@@ -1,4 +1,4 @@
-import { initLearning } from "./learning.js";
+import { initLearning } from "./learning.js?v=2";
 const $=s=>document.querySelector(s);
 const voiceBox=$("#voiceBox"),voiceStatus=$("#voiceStatus"),voiceAnswer=$("#voiceAnswer"),question=$("#voiceQuestion");
 const pathway=localStorage.getItem("ws-pathway")||"explorers";
