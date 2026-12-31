@@ -1,8 +1,8 @@
 const LANGUAGES = [
-  ["en","English","en-US"],["es","Español · Spanish","es-ES"],["ar","العربية · Arabic","ar-SA"],["bn","বাংলা · Bengali","bn-BD"],
-  ["ne","नेपाली · Nepali","ne-NP"],["hi","हिन्दी · Hindi","hi-IN"],["ur","اردو · Urdu","ur-PK"],
-  ["sw","Kiswahili · Swahili","sw-KE"],["fr","Français · French","fr-FR"],["zh","中文 · Chinese (Mandarin)","zh-CN"],
-  ["it","Italiano · Italian","it-IT"],["de","Deutsch · German","de-DE"],["nl","Nederlands · Dutch","nl-NL"]
+  ["en","English","en-US"],["es","Español · Spanish","es-ES"],["ar","العربية · Arabic","ar-SA"],
+  ["hi","हिन्दी · Hindi","hi-IN"],["sw","Kiswahili · Swahili","sw-KE"],["fr","Français · French","fr-FR"],
+  ["zh","中文 · Chinese (Mandarin)","zh-CN"],["it","Italiano · Italian","it-IT"],
+  ["de","Deutsch · German","de-DE"],["nl","Nederlands · Dutch","nl-NL"]
 ];
 const WORDS = {
  en:[["Hello","Hello","A friendly greeting.","Hello, friend!"],["Water","Water","A liquid all living things need.","Plants need water to grow."],["Planet","Planet","A large round world that orbits a star.","Earth is the planet where we live."],["Curiosity","Curiosity","The wish to learn and understand.","Curiosity helps us ask good questions."],["Thank you","Thank you","Words that show gratitude.","Thank you for helping me."]],
