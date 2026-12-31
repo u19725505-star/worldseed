@@ -1,8 +1,8 @@
-const CACHE = "worldseed-shell-v15";
+const CACHE = "worldseed-shell-v16";
 const SHELL = [
   "./", "./index.html", "./math.html", "./science.html", "./language.html",
-  "./world.html", "./learning-universe.html", "./dedication.html?v=15", "./demo.html",
-  "./styles.css?v=15", "./site.js", "./learning.js", "./manifest.webmanifest"
+  "./world.html", "./learning-universe.html", "./dedication.html", "./demo.html",
+  "./styles.css?v=16", "./site.js", "./learning.js", "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
@@ -31,6 +31,28 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
 
   event.respondWith((async () => {
+    // Always ask the server for HTML first. This prevents an old cached page
+    // from hiding newly published dedication content on a returning device.
+    if (request.mode === "navigate" || /\\.html$/i.test(url.pathname)) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const copy = response.clone();
+          const cache = await caches.open(CACHE);
+          await cache.put(request, copy);
+        }
+        return response;
+      } catch {
+        const cached = await caches.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        return (await caches.match("./index.html")) ||
+          new Response("WORLDSEED is offline. Please reconnect and try again.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      }
+    }
+
     const cached = await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
 
@@ -42,16 +64,6 @@ self.addEventListener("fetch", event => {
       }
       return response;
     } catch {
-      // Only document navigations may fall back to the offline home page.
-      // Never return HTML for a missing CSS, JavaScript, image, or font file.
-      if (request.mode === "navigate") {
-        return (await caches.match("./index.html")) ||
-          new Response("WORLDSEED is offline. Please reconnect and try again.", {
-            status: 503,
-            headers: { "Content-Type": "text/plain; charset=utf-8" }
-          });
-      }
-
       return new Response("This resource is temporarily unavailable offline.", {
         status: 503,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
