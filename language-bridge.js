@@ -48,6 +48,9 @@ const VOCAB=Object.fromEntries(Object.entries(WORDS).map(([code,levels])=>[code,
 function init(){
  const select=$("#languageSelect"),level=$("#languageLevel"),word=$("#nativeWord"),meaning=$("#wordMeaning"),example=$("#wordExample"),read=$("#readWord"),note=$("#languageStatus"),count=$("#vocabularyCount"),english=$("#englishWord"),prev=$("#previousWord"),next=$("#nextWord");
  if(!select||!level||!word||!meaning||!read||!note||!count||!english||!prev||!next)return;
+ // Enforce the supported-language list even if Safari restores an older cached HTML document.
+ for(const option of [...select.options])if(!Object.prototype.hasOwnProperty.call(LANGUAGES,option.value))option.remove();
+ if(!Object.prototype.hasOwnProperty.call(LANGUAGES,select.value))select.value="en";
  const labels=[...document.querySelectorAll(".word-bridge small")];let index=0;
  const getWords=()=>VOCAB[select.value]?.[level.value]||VOCAB.en[level.value];
  function render(){
