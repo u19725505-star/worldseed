@@ -3,7 +3,7 @@
 const $ = (s) => document.querySelector(s);
 function initLanguageBridge() {
  const select=$("#languageSelect"), word=$("#nativeWord"), meaning=$("#wordMeaning");
- const read=$("#readWord"), note=$(".practice-panel .muted-note");
+ const read=$("#readWord"), note=$(".practice-panel .muted-note"), spanishQuickPick=$("#spanishQuickPick");
  if(!select||!word||!meaning||!read||!note) return;
  const languages={
   en:{word:"Curiosity",meaning:"A wish to learn, explore, and understand something.",labels:["YOUR LANGUAGE","ENGLISH"],button:"🔊 Hear this word",note:"Choose a language to see the word and its meaning. Speech depends on the voices available on your device.",locale:"en-US"},
@@ -34,6 +34,7 @@ function initLanguageBridge() {
  let saved="en";try{saved=localStorage.getItem("ws-language")||"en";}catch{}
  apply(languages[saved]?saved:"en");
  select.addEventListener("change",()=>apply(select.value));
+ if(spanishQuickPick)spanishQuickPick.addEventListener("click",()=>{select.value="es";apply("es");note.scrollIntoView?.({block:"nearest",behavior:"smooth"});});
  read.addEventListener("click",()=>{
   const code=select.value,item=languages[code]||languages.en;
   if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
@@ -56,7 +57,7 @@ function initLanguageBridge() {
  });
  // Keep Spanish visibly discoverable even before opening the selector.
  const intro=$(".practice-panel > p:not(.eyebrow)");
- if(intro)intro.textContent="Choose a language — including Español (Spanish), नेपाली (Nepali), বাংলা (Bengali) or اردو (Urdu) — to explore a starter word and its meaning.";
+ if(intro)intro.textContent="Choose a language from the list, or use the visible Español · Switch to Spanish button. नेपाली (Nepali), বাংলা (Bengali) and اردو (Urdu) are also available.";
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLanguageBridge);else initLanguageBridge();
 })();
