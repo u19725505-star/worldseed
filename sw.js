@@ -1,8 +1,8 @@
-const CACHE = "worldseed-shell-v14";
+const CACHE = "worldseed-shell-v15";
 const SHELL = [
   "./", "./index.html", "./math.html", "./science.html", "./language.html",
-  "./world.html", "./learning-universe.html", "./dedication.html", "./demo.html",
-  "./styles.css", "./site.js", "./learning.js", "./manifest.webmanifest"
+  "./world.html", "./learning-universe.html", "./dedication.html?v=15", "./demo.html",
+  "./styles.css?v=15", "./site.js", "./learning.js", "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", event => {
