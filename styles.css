@@ -228,3 +228,38 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 .exam-provider-links a{display:flex;justify-content:space-between;gap:10px;color:#176d68;font-size:11px;font-weight:800;text-decoration:none;padding:5px 0}
 .exam-support-footnote{margin:18px 0 0;color:#77847f;font-size:10px;line-height:1.6}
 @media(max-width:850px){.exam-support-grid{grid-template-columns:1fr}.exam-support-grid article{min-height:0}}
+
+
+/* Science Challenge Lab — age-banded practice */
+.science-challenge-lab{max-width:1180px;margin:56px auto 64px;padding:0 24px;scroll-margin-top:90px}
+.science-challenge-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:22px}
+.science-challenge-heading h2{font:800 clamp(30px,4vw,46px)/1.1 Manrope,sans-serif;letter-spacing:-.045em;color:#173d49;margin:7px 0 10px}
+.science-challenge-heading p:not(.eyebrow){max-width:760px;color:#62777b;font-size:14px;line-height:1.75}
+.science-challenge-orb{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center;border-radius:19px;background:#e5f2ed;color:#278878;font-size:32px}
+.science-challenge-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:12px;padding:18px;background:#f1f6ef;border:1px solid #dfe9dd;border-radius:17px}
+.science-challenge-filters label{display:grid;gap:7px;font-size:11px;font-weight:800;color:#456265}
+.science-challenge-filters select{width:100%;min-width:0;min-height:45px;padding:10px 30px 10px 12px;border:1px solid #cfddd4;border-radius:10px;background:#fffefa;color:#173d49;font:600 13px Manrope,sans-serif}
+.science-challenge-filters button{white-space:nowrap;min-height:45px}
+.science-challenge-stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 2px;color:#668080;font-size:10px;font-weight:800;letter-spacing:.09em}
+.science-challenge-stats span:first-child{color:#238878}
+.science-question-card{padding:clamp(22px,4vw,38px);border:1px solid #e0e9df;border-radius:21px;background:#fffefa;box-shadow:0 14px 40px #173b4b0a}
+.science-question-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:#278878}
+.science-question-card h3{max-width:850px;margin:12px 0 22px;color:#173d49;font:800 clamp(22px,3vw,32px)/1.3 Manrope,sans-serif}
+.science-answer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.science-answer-option{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 15px;text-align:left;border:1px solid #dfe8df;border-radius:12px;background:#f8faf5;color:#254d51;font:600 14px/1.5 Manrope,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.science-answer-option:hover:not(:disabled){border-color:#7bb8a5;background:#eef7f0}
+.science-answer-option>span{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;background:#e6eee5;color:#277d6d;font-size:12px;font-weight:800}
+.science-answer-option.is-correct{border-color:#5ca68d;background:#edf8f0}
+.science-answer-option.is-correct>span{background:#2e8b70;color:white}
+.science-answer-option.is-wrong{border-color:#d5a18d;background:#fff3ed}
+.science-answer-option.is-wrong>span{background:#a95e49;color:white}
+.science-answer-option:disabled{cursor:default;opacity:1}
+.science-answer-feedback{min-height:48px;margin:18px 0 8px;padding:13px 15px;border-radius:11px;background:#f3f6ef;color:#50696a;font-size:13px;line-height:1.7}
+.science-answer-feedback.is-good{background:#edf7f0;color:#28674f}
+.science-answer-feedback.is-review{background:#fff5eb;color:#835c3e}
+.science-question-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.science-question-actions button{min-height:43px}
+.science-challenge-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 2px;color:#77847f;font-size:10px;line-height:1.6}
+.science-challenge-footer span:first-child{font-weight:800;color:#28796d}
+@media(max-width:800px){.science-challenge-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.science-challenge-filters button{width:100%}}
+@media(max-width:560px){.science-challenge-lab{padding:0 14px;margin:38px auto}.science-challenge-heading{gap:12px}.science-challenge-orb{width:46px;height:46px;flex-basis:46px;font-size:25px;border-radius:14px}.science-challenge-filters{grid-template-columns:1fr;padding:14px}.science-answer-options{grid-template-columns:1fr}.science-question-card{padding:21px 16px}.science-challenge-stats{font-size:9px}}
