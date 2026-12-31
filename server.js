@@ -163,10 +163,10 @@ async function tutor(req, res) {
   const subject = ["math", "science", "language", "general"].includes(input.subject)
     ? input.subject
     : "general";
-  const languageCodes = ["en","ar","bn","ne","hi","ur","sw","fr","zh","it","de","nl"];
+  const languageCodes = ["en","es","ar","bn","ne","hi","ur","sw","fr","zh","it","de","nl"];
   const language = languageCodes.includes(input.language) ? input.language : "en";
   const responseLanguage = {
-    en:"English", ar:"Arabic", bn:"Bengali", ne:"Nepali", hi:"Hindi", ur:"Urdu",
+    en:"English", es:"Spanish", ar:"Arabic", bn:"Bengali", ne:"Nepali", hi:"Hindi", ur:"Urdu",
     sw:"Swahili", fr:"French", zh:"Simplified Chinese (Mandarin)", it:"Italian",
     de:"German", nl:"Dutch"
   }[language];
