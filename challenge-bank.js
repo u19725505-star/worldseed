@@ -42,10 +42,25 @@ const BANK = [
 {topic:"gre",age:18,level:"difficult",q:"GRE-style Verbal: 'Although the evidence was initially ___, later experiments made the conclusion compelling.' Choose the best word.",a:["conclusive","equivocal","abundant","redundant"],c:1,e:"Equivocal means ambiguous or open to more than one interpretation; it contrasts with the later compelling evidence."},
 {topic:"sie",age:18,level:"difficult",q:"SIE-style Finance: Which security generally represents ownership in a corporation?",a:["corporate bond","common stock","certificate of deposit","Treasury bill"],c:1,e:"Common stock represents an ownership interest (equity) in a corporation."},
 {topic:"sie",age:18,level:"difficult",q:"SIE-style Finance: Which regulator oversees U.S. broker-dealers and securities markets?",a:["FDA","SEC","EPA","FTC only"],c:1,e:"The Securities and Exchange Commission (SEC) is the primary federal securities regulator; FINRA is a self-regulatory organization overseeing member firms."}
+
+{topic:"placement",age:18,level:"medium",q:"College placement — Algebra: Solve 5(2x − 3) = 35.",a:["x = 4","x = 5","x = 6","x = 7"],c:1,e:"Divide by 5: 2x − 3 = 7. Add 3, then divide by 2: x = 5."},
+{topic:"placement",age:18,level:"difficult",q:"College placement — Statistics: A class has scores 72, 76, 81, 85 and 86. What is the mean?",a:["78","79","80","81"],c:2,e:"Add the scores to get 400, then divide by 5. The mean is 80."},
+{topic:"math",age:18,level:"difficult",q:"College mathematics: If g(x) = 3x² − 2x + 1, what is g′(x)?",a:["6x − 2","3x − 2","6x + 1","3x² − 2"],c:0,e:"Differentiate term by term using the power rule: d(3x²)/dx = 6x, d(−2x)/dx = −2, and the constant differentiates to zero."},
+{topic:"vocabulary",age:18,level:"difficult",q:"Graduate-level vocabulary: In academic writing, 'corroborate' most nearly means:",a:["contradict","support with evidence","simplify","withdraw"],c:1,e:"To corroborate a claim is to support it with additional evidence or testimony."},
+{topic:"physics",age:18,level:"difficult",q:"University physics: A 2 μF capacitor is charged to 12 V. What charge does it store?",a:["6 μC","12 μC","24 μC","48 μC"],c:2,e:"Use Q = CV. (2 μF)(12 V) = 24 μC."},
+{topic:"chemistry",age:18,level:"difficult",q:"General chemistry: What is the pH of a 1.0 × 10⁻³ M strong monoprotic acid, assuming complete dissociation?",a:["1","2","3","11"],c:2,e:"[H⁺] = 10⁻³ M, so pH = −log₁₀(10⁻³) = 3."},
+{topic:"biology",age:18,level:"difficult",q:"University biology: Which process converts mRNA information into an amino-acid sequence?",a:["replication","transcription","translation","crossing over"],c:2,e:"During translation, ribosomes read mRNA codons and assemble the corresponding amino-acid chain."},
+{topic:"ac",age:18,level:"difficult",q:"AC circuits: A 100 Ω resistor is connected to 120 V RMS. What is the RMS current?",a:["0.83 A","1.2 A","12 A","120 A"],c:1,e:"For a purely resistive circuit, I = V/R = 120/100 = 1.2 A RMS."},
+{topic:"dc",age:18,level:"difficult",q:"DC circuits: A 9 V source supplies 3 mA to a load. What is the load resistance?",a:["300 Ω","3 kΩ","9 kΩ","27 kΩ"],c:1,e:"Ohm's law gives R = V/I = 9/0.003 = 3,000 Ω, or 3 kΩ."},
+{topic:"finance",age:18,level:"difficult",q:"Finance fundamentals: A $1,000 investment earns 6% compounded annually for one year. Ignoring fees and taxes, what is its ending value?",a:["$1,006","$1,060","$1,600","$1,6000"],c:1,e:"One year of 6% growth is $1,000 × 1.06 = $1,060."},
+{topic:"sat",age:18,level:"difficult",q:"SAT-style Math: If x² − 5x + 6 = 0, what are the solutions?",a:["1 and 6","2 and 3","−2 and −3","−1 and −6"],c:1,e:"Factor: (x − 2)(x − 3) = 0, so x = 2 or x = 3."},
+{topic:"act",age:18,level:"difficult",q:"ACT-style Math: A function is defined by h(x) = 2x + 7. What is h(−3)?",a:["−13","−1","1","13"],c:1,e:"Substitute −3: 2(−3) + 7 = −6 + 7 = 1. The correct option is 1."},
+{topic:"gre",age:18,level:"difficult",q:"GRE-style Quantitative Reasoning: A value increases by 20% and then decreases by 20%. What is the net percentage change?",a:["No change","4% decrease","4% increase","2% decrease"],c:1,e:"Start with 100. Increase to 120, then decrease by 20% of 120 (24), leaving 96: a 4% decrease."},
+{topic:"sie",age:18,level:"difficult",q:"SIE-style Finance: Which organization is a self-regulatory organization that oversees its member broker-dealers?",a:["FINRA","FDIC","Federal Reserve only","CFTC"],c:0,e:"FINRA is a self-regulatory organization that oversees member broker-dealers. The SEC is the primary federal securities regulator."}
 ];
 
 const TOPICS = [
- ["all","Surprise me — any subject"],["math","Mathematics"],["vocabulary","Vocabulary"],["physics","Physics"],["chemistry","Chemistry"],["organic","Organic chemistry"],["biology","Biology"],["ac","AC circuits"],["dc","DC circuits"],["finance","Finance & financial literacy"],["sat","SAT-style practice"],["act","ACT-style practice"],["gre","GRE-style practice"],["sie","Finance exam — SIE-style"]
+ ["all","Surprise me — any subject"],["math","Mathematics"],["vocabulary","Vocabulary"],["physics","Physics"],["chemistry","Chemistry"],["organic","Organic chemistry"],["biology","Biology"],["ac","AC circuits"],["dc","DC circuits"],["finance","Finance & financial literacy"],["sat","SAT-style practice"],["act","ACT-style practice"],["gre","GRE-style practice"],["sie","Finance exam — SIE-style"],["placement","College placement practice"]
 ];
 const $ = (s, r=document) => r.querySelector(s);
 const shuffle = a => [...a].sort(() => Math.random() - .5);
@@ -55,7 +70,7 @@ function initChallengeLab(){
  root.innerHTML=`
  <div class="challenge-heading"><div><p class="eyebrow">WORLDSEED · ADAPTIVE PRACTICE</p><h2>Challenge Lab</h2><p>Fresh questions across maths, science, vocabulary, engineering and exam preparation. Pick an age and level, or let the Lab surprise you.</p></div><span class="challenge-mark">✦</span></div>
  <div class="challenge-filters">
-  <label>Age group<select id="challengeAge"><option value="6-8">Ages 6–8</option><option value="9-11">Ages 9–11</option><option value="12-14">Ages 12–14</option><option value="15-18" selected>Ages 15–18</option></select></label>
+  <label>Age group<select id="challengeAge"><option value="6-8">Ages 6–8</option><option value="9-11">Ages 9–11</option><option value="12-14">Ages 12–14</option><option value="15-18" selected>Ages 15–18</option><option value="18-99">College / adult learners</option></select></label>
   <label>Subject<select id="challengeTopic">${TOPICS.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join("")}</select></label>
   <label>Difficulty<select id="challengeLevel"><option value="all">Mixed difficulty</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Difficult</option></select></label>
   <button class="button primary" id="challengeStart">New question ↻</button>
