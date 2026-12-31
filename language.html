@@ -27,8 +27,8 @@ function change(){
  if(labels[1])labels[1].textContent=ui.english;
  readButton.textContent=ui.read;note.textContent=ui.hint;
  word.lang=code;meaning.lang=code;
- document.documentElement.lang=code;
- document.documentElement.dir=code==="ur"||code==="ar"?"rtl":"ltr";
+ document.documentElement.lang="en";
+ word.dir=code==="ur"||code==="ar"?"rtl":"ltr";meaning.dir=word.dir;
  localStorage.setItem("ws-language",code);
 }
 sel.value=localStorage.getItem("ws-language")||"en";
