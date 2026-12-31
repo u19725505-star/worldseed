@@ -1,11 +1,12 @@
 const LANGUAGES = [
-  ["en","English","en-US"],["ar","العربية · Arabic","ar-SA"],["bn","বাংলা · Bengali","bn-BD"],
+  ["en","English","en-US"],["es","Español · Spanish","es-ES"],["ar","العربية · Arabic","ar-SA"],["bn","বাংলা · Bengali","bn-BD"],
   ["ne","नेपाली · Nepali","ne-NP"],["hi","हिन्दी · Hindi","hi-IN"],["ur","اردو · Urdu","ur-PK"],
   ["sw","Kiswahili · Swahili","sw-KE"],["fr","Français · French","fr-FR"],["zh","中文 · Chinese (Mandarin)","zh-CN"],
   ["it","Italiano · Italian","it-IT"],["de","Deutsch · German","de-DE"],["nl","Nederlands · Dutch","nl-NL"]
 ];
 const WORDS = {
  en:[["Hello","Hello","A friendly greeting.","Hello, friend!"],["Water","Water","A liquid all living things need.","Plants need water to grow."],["Planet","Planet","A large round world that orbits a star.","Earth is the planet where we live."],["Curiosity","Curiosity","The wish to learn and understand.","Curiosity helps us ask good questions."],["Thank you","Thank you","Words that show gratitude.","Thank you for helping me."]],
+ es:[["Hola","Hello","Un saludo amistoso.","¡Hola, amiga o amigo!"],["Agua","Water","Un líquido que necesitan todos los seres vivos.","Las plantas necesitan agua para crecer."],["Planeta","Planet","Un mundo grande y redondo que gira alrededor de una estrella.","La Tierra es nuestro planeta."],["Curiosidad","Curiosity","El deseo de aprender y comprender.","La curiosidad nos ayuda a hacer buenas preguntas."],["Gracias","Thank you","Una palabra para expresar agradecimiento.","Gracias por ayudarme."]],
  ar:[["مرحبا","Hello","تحية ودية.","مرحبا يا صديقي."],["ماء","Water","سائل تحتاج إليه الكائنات الحية.","تحتاج النباتات إلى الماء."],["كوكب","Planet","عالم كبير يدور حول نجم.","الأرض كوكبنا."],["فضول","Curiosity","الرغبة في التعلم والفهم.","الفضول يساعدنا على طرح الأسئلة."],["شكرا","Thank you","كلمات للتعبير عن الامتنان.","شكرا لمساعدتي."]],
  bn:[["হ্যালো","Hello","বন্ধুত্বপূর্ণ অভিবাদন।","হ্যালো বন্ধু!"],["পানি","Water","সব জীবের প্রয়োজনীয় তরল।","গাছের বেড়ে উঠতে পানি লাগে।"],["গ্রহ","Planet","একটি নক্ষত্রকে প্রদক্ষিণ করা বড় গোলাকার জগৎ।","পৃথিবী আমাদের গ্রহ।"],["কৌতূহল","Curiosity","জানার ও বোঝার ইচ্ছা।","কৌতূহল আমাদের প্রশ্ন করতে শেখায়।"],["ধন্যবাদ","Thank you","কৃতজ্ঞতা প্রকাশের শব্দ।","সাহায্য করার জন্য ধন্যবাদ।"]],
  ne:[["नमस्ते","Hello","मित्रवत अभिवादन।","नमस्ते साथी!"],["पानी","Water","सबै जीवलाई चाहिने तरल पदार्थ।","बिरुवालाई बढ्न पानी चाहिन्छ।"],["ग्रह","Planet","ताराको वरिपरि घुम्ने ठूलो गोलो संसार।","पृथ्वी हाम्रो ग्रह हो।"],["जिज्ञासा","Curiosity","जान्ने र बुझ्ने इच्छा।","जिज्ञासाले हामीलाई प्रश्न गर्न मद्दत गर्छ।"],["धन्यवाद","Thank you","आभार व्यक्त गर्ने शब्द।","मलाई सहयोग गरेकोमा धन्यवाद।"]],
@@ -25,6 +26,9 @@ function selectMarkup(id="studioLanguage"){return '<label class="studio-field">L
 function initLearning(){
  syncLanguageSelects();
  const subject=document.body.dataset.subject;
+ // Language Bridge has its own current word-bridge interface in language.html.
+ // Do not append the retired five-card flashcard studio on top of it.
+ if(subject==="language")return;
  const isWorld=location.pathname.endsWith("world.html");
  const isHome=subject==="general" && !isWorld && (location.pathname==="/" || location.pathname.endsWith("index.html"));
  if(subject==="general" && !isWorld && !isHome)return;
