@@ -214,3 +214,17 @@ select,input,textarea{width:100%;border:1px solid #d8e4dc;background:#fffefa;bor
 .exam-support-grid p{margin:0;color:#62777b;font-size:12px;line-height:1.75}
 @media(max-width:850px){.exam-prep-promo{margin:28px 18px;grid-template-columns:52px 1fr}.exam-prep-symbol{width:50px;height:50px}.exam-prep-promo>.button{grid-column:2;justify-self:start}.exam-prep-intro{grid-template-columns:1fr;gap:8px}.exam-support-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.exam-prep-promo{grid-template-columns:1fr;margin:24px 14px}.exam-prep-promo>.button{grid-column:1}.exam-prep-intro{padding:0 16px;margin-top:35px}.exam-prep-support{padding:28px 16px;margin:36px auto}.exam-prep-art{min-height:180px}}
+
+
+/* Actionable preparation pathway */
+.exam-support-lead{margin:10px 0 0;color:#62777b;font-size:13px;line-height:1.7}
+.exam-support-grid article{display:flex;flex-direction:column;align-items:flex-start;min-height:100%}
+.exam-support-grid article>span{font-size:10px}
+.exam-support-grid article p{margin-bottom:18px}
+.exam-step-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:#176d68;font-size:12px;font-weight:800;text-decoration:none}
+.exam-step-link:hover,.exam-provider-links a:hover{text-decoration:underline}
+.exam-goal-card{background:linear-gradient(145deg,#f2f7ef,#fffefa)!important}
+.exam-provider-links{display:grid;gap:8px;width:100%;margin-top:auto;padding-top:14px;border-top:1px solid #e1e9df}
+.exam-provider-links a{display:flex;justify-content:space-between;gap:10px;color:#176d68;font-size:11px;font-weight:800;text-decoration:none;padding:5px 0}
+.exam-support-footnote{margin:18px 0 0;color:#77847f;font-size:10px;line-height:1.6}
+@media(max-width:850px){.exam-support-grid{grid-template-columns:1fr}.exam-support-grid article{min-height:0}}
